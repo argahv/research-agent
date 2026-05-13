@@ -18,7 +18,7 @@ const SubtaskTopologyFlowCanvas = dynamic(
 function TopologySkeleton() {
   return (
     <div
-      className="flex h-[min(400px,52vh)] min-h-[220px] items-center justify-center rounded-[24px] border border-dashed border-white/55 bg-[#fdfbf7]/88 font-mono text-[11px] text-clay-muted"
+      className="flex h-[min(580px,64vh)] min-h-[300px] items-center justify-center rounded-[24px] border border-dashed border-white/55 bg-[#faf8f3]/92 font-mono text-[11px] text-clay-muted"
       role="status"
     >
       Loading topology…

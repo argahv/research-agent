@@ -266,7 +266,7 @@ export default function ReportRunPage() {
   const templateLabel = artifactReport?.template_id ?? obsCorrelation?.templateId;
 
   return (
-    <div className="flex min-h-[calc(100vh-56px)] flex-col">
+    <div className="flex min-h-0 w-full flex-1 flex-col">
       {ctxError ? (
         <p
           className="mx-auto mt-4 w-full max-w-3xl rounded-[24px] border-2 border-clay-pink/40 bg-[#fef7f9]/93 px-4 py-3 text-sm font-medium text-clay-pink"
@@ -276,7 +276,7 @@ export default function ReportRunPage() {
         </p>
       ) : null}
 
-      <div className="flex flex-1 flex-col gap-0 xl:flex-row">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-0 xl:flex-row">
         {/* Report + sources */}
         <div
           className={[
@@ -290,7 +290,7 @@ export default function ReportRunPage() {
             <VerticalStepper active={stepperActive} />
           </aside>
 
-          <div className="min-w-0 flex-1 overflow-y-auto px-5 py-8 sm:px-8">
+          <div className="min-w-0 flex-1 overflow-y-auto overscroll-y-auto px-5 py-8 pb-44 sm:px-8 [scrollbar-gutter:stable]">
             <div className="mx-auto max-w-2xl">
               <nav className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm" aria-label="Report navigation">
                 <Link href="/" className="font-semibold text-clay-primary underline underline-offset-4 hover:opacity-85">
@@ -365,8 +365,8 @@ export default function ReportRunPage() {
 
           <aside className="w-full shrink-0 border-t border-[#e8e5dc] bg-[#faf9f5] lg:w-72 lg:border-l lg:border-t-0 xl:border-l">
             <div
-              className="sticky top-[56px] overflow-y-auto p-4"
-              style={{ maxHeight: "calc(100vh - 56px - 64px)" }}
+              className="sticky top-14 overflow-y-auto overscroll-y-auto p-4 pb-44 [scrollbar-gutter:stable]"
+              style={{ maxHeight: "calc(100dvh - 3.5rem - 9.5rem)" }}
             >
               <SourceInspector sources={sources} evidences={evidences} />
             </div>
@@ -376,15 +376,15 @@ export default function ReportRunPage() {
         {/* Observatory */}
         <aside
           className={[
-            "w-full shrink-0 border-t border-[#e8e5dc] bg-[#fffcf9]/95 xl:w-[min(440px,40vw)] xl:border-l xl:border-t-0",
+            "w-full shrink-0 border-t border-[#e8e5dc] bg-[#fffcf9]/95 xl:w-[min(480px,min(94vw,100%))] xl:border-l xl:border-t-0 2xl:w-[min(520px,42vw)]",
             observatoryFirstOnMobile ? "order-1 xl:order-none" : "",
           ]
             .filter(Boolean)
             .join(" ")}
         >
           <div
-            className="sticky top-[56px] max-h-[calc(100vh-56px)] overflow-y-auto p-5 sm:p-6"
-            style={{ maxHeight: "calc(100vh - 56px)" }}
+            className="sticky top-14 overflow-y-auto overscroll-y-auto p-5 pb-44 sm:p-6 [scrollbar-gutter:stable]"
+            style={{ maxHeight: "calc(100dvh - 3.5rem - 9.5rem)" }}
           >
             <RunObservatory
               query={obsQuery}

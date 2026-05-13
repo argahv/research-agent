@@ -206,9 +206,15 @@ export function buildTopologyNodesAndEdges(
   const ms = mergeStatus(scan, phase);
   const ss = synthStatus(scan, phase);
 
-  const gapX = 150;
-  const margin = 36;
+  /** Horizontal gap between lane centers (node width + breathing room). */
+  const gapX = 352;
+  const margin = 56;
   const planMergeX = margin + Math.max(0, (subtasks.length * gapX - gapX) / 2);
+  const subtaskRowY = 108;
+  /** Extra vertical gap so subtask cards, merge, and synth don’t stack tightly. */
+  const mergeLayerY = subtasks.length > 0 ? subtaskRowY + 288 : 148;
+  const synthLayerY =
+    subtasks.length > 0 ? mergeLayerY + 168 : mergeLayerY + 130;
 
   const nodes: ClayRfNode[] = [
     {
@@ -229,10 +235,10 @@ export function buildTopologyNodesAndEdges(
     nodes.push({
       id: `node-sub-${st.id}`,
       type: "clayRail",
-      position: { x: margin + i * gapX, y: 115 },
+      position: { x: margin + i * gapX, y: subtaskRowY },
       data: {
         kind: "subtask",
-        label: st.title.length > 42 ? `${st.title.slice(0, 40)}…` : st.title,
+        label: st.title.trim(),
         subtitle: `Lane ${i + 1}`,
         status: stat,
       },
@@ -242,7 +248,7 @@ export function buildTopologyNodesAndEdges(
   nodes.push({
     id: "node-merge",
     type: "clayRail",
-    position: { x: planMergeX, y: subtasks.length ? 240 : 130 },
+    position: { x: planMergeX, y: mergeLayerY },
     data: {
       kind: "merge",
       label: "Merge",
@@ -254,7 +260,7 @@ export function buildTopologyNodesAndEdges(
   nodes.push({
     id: "node-synth",
     type: "clayRail",
-    position: { x: planMergeX, y: subtasks.length ? 365 : 255 },
+    position: { x: planMergeX, y: synthLayerY },
     data: {
       kind: "synthesize",
       label: "Synthesize",
@@ -267,7 +273,7 @@ export function buildTopologyNodesAndEdges(
     nodes.push({
       id: "node-sources",
       type: "clayRail",
-      position: { x: planMergeX + 155, y: subtasks.length ? 240 : 130 },
+      position: { x: planMergeX + 232, y: mergeLayerY },
       data: {
         kind: "sources",
         label: `Sources (${srcCount})`,
@@ -279,7 +285,7 @@ export function buildTopologyNodesAndEdges(
 
   const edges: Edge[] = [];
   const edgeBase = {
-    style: { stroke: "rgb(168 51 0)", strokeWidth: 2 },
+    style: { stroke: "rgb(168 51 0 / 0.78)", strokeWidth: 1.65 },
   };
 
   if (subtasks.length === 0) {
@@ -301,7 +307,7 @@ export function buildTopologyNodesAndEdges(
         id: `e-${st.id}-merge`,
         source: `node-sub-${st.id}`,
         target: "node-merge",
-        style: { stroke: "rgb(196 93 35)", strokeWidth: 1.75, strokeDasharray: "6 6" },
+        style: { stroke: "rgb(196 93 35 / 0.72)", strokeWidth: 1.5, strokeDasharray: "8 7" },
       });
     }
   }
@@ -318,7 +324,7 @@ export function buildTopologyNodesAndEdges(
       id: "e-merge-sources",
       source: "node-merge",
       target: "node-sources",
-      style: { stroke: "rgb(42 135 168)", strokeWidth: 1.5, strokeDasharray: "4 5" },
+      style: { stroke: "rgb(42 135 168 / 0.65)", strokeWidth: 1.35, strokeDasharray: "6 6" },
     });
   }
 

@@ -109,12 +109,7 @@ export function RunObservatory({
   return (
     <section className="flex flex-col gap-4" aria-labelledby={titleId}>
       {correlation?.runId ? (
-        <div
-          className={cn(
-            "sticky top-4 z-20 -mx-1 rounded-[24px] border border-white/50 bg-[#fffcf7]/88 px-4 py-3 shadow-clay-card backdrop-blur-md sm:px-5",
-            compact ? "top-16" : "top-4",
-          )}
-        >
+        <div className="z-10 -mx-1 rounded-[24px] border border-white/50 bg-[#fffcf7]/88 px-4 py-3 shadow-clay-card backdrop-blur-md sm:px-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="min-w-0 flex flex-wrap items-center gap-2">
               <span className="font-heading text-[10px] font-extrabold uppercase tracking-[0.14em] text-clay-muted">
@@ -199,11 +194,13 @@ export function RunObservatory({
 
       <div
         className={cn(
-          "grid gap-6",
-          showTopology && "xl:grid-cols-[minmax(0,1fr)_minmax(260px,340px)] xl:items-start",
+          "grid gap-8",
+          // Side-by-side only when there is room for timeline + ≥380px DAG (narrow cols clip nodes).
+          showTopology &&
+            "grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_minmax(380px,460px)] 2xl:items-start 2xl:gap-10",
         )}
       >
-        <div className="min-w-0 space-y-4">
+        <div className="relative z-0 min-w-0 space-y-4 overflow-x-hidden">
           <PipelineTimeline
             query={query}
             phase={phase}
@@ -223,7 +220,7 @@ export function RunObservatory({
         </div>
 
         {showTopology ? (
-          <div className="min-w-0 xl:sticky xl:top-28">
+          <div className="relative z-[1] min-w-0 2xl:min-w-[380px]">
             <SubtaskTopologyPanel
               liveSteps={liveSteps}
               pipelineActivity={pipelineActivity}
