@@ -1,0 +1,39 @@
+# Monorepo — Python backend + Next.js frontend
+
+# OS
+.DS_Store
+
+# Environment (keep examples tracked)
+.env
+.env.local
+.env*.local
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+*.egg-info/
+.eggs/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+.vercel/
+
+# SQLite — dev DB lives under backend/data/ (see backend/app/core/config.py)
+backend/data/
+*.db
+*.sqlite3
+
+# LangGraph API (generated local state)
+.langgraph_api/

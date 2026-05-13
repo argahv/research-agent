@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --color-clay-canvas: #f7f7f4;
+  --color-clay-text: #26251e;
+  --color-clay-muted: #6e6d66;
+  --color-clay-primary: #a83300;
+  --color-clay-accent: #c45c23;
+  --color-clay-surface: #f0eee6;
+  --color-clay-pink: #c43d5e;
+  --color-clay-sky: #2a87a8;
+  --color-clay-emerald: #0d7d5d;
+  --color-clay-amber: #c9781a;
+  --color-clay-recessed: #e9e7df;
+  /* Legacy violet token aliases → warm primary (backward compat across clay components). */
+  --color-clay-violet: #a83300;
+
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --shadow-clay-surface:
+    0 14px 40px -14px rgb(38 37 30 / 0.12),
+    0 24px 50px -24px rgb(168 51 0 / 0.06),
+    inset 0 2px 0 rgb(255 255 255 / 0.6), inset 0 -6px 18px rgb(168 51 0 / 0.04);
+
+  --shadow-clay-card:
+    0 20px 50px -18px rgb(38 37 30 / 0.14),
+    0 12px 32px -14px rgb(168 51 0 / 0.1),
+    inset 0 2px 0 rgb(255 255 255 / 0.82), inset 0 -4px 16px rgb(110 109 102 / 0.05);
+
+  --shadow-clay-card-hover:
+    0 32px 64px -20px rgb(38 37 30 / 0.18),
+    0 14px 36px -12px rgb(196 93 35 / 0.12),
+    inset 0 3px 0 rgb(255 255 255 / 0.9), inset 0 -4px 18px rgb(168 51 0 / 0.05);
+
+  --shadow-clay-button:
+    0 8px 0 rgb(138 41 0 / 0.5), 0 14px 28px -6px rgb(168 51 0 / 0.38),
+    inset 0 2px 0 rgb(255 255 255 / 0.34);
+
+  --shadow-clay-button-hover:
+    0 10px 0 rgb(115 34 0 / 0.52), 0 18px 36px -4px rgb(196 93 35 / 0.45),
+    inset 0 2px 0 rgb(255 255 255 / 0.42);
+
+  --shadow-clay-pressed:
+    inset 0 5px 14px rgb(110 109 102 / 0.2), inset 0 2px 6px rgb(38 37 30 / 0.08),
+    0 1px 0 rgb(255 255 255 / 0.52);
+
+  --animate-clay-float: clay-float 8s ease-in-out infinite;
+  --animate-clay-float-delayed: clay-float-delayed 9s ease-in-out infinite;
+  --animate-clay-float-slow: clay-float-slow 14s ease-in-out infinite;
+  --animate-clay-breathe: clay-breathe 5.5s ease-in-out infinite;
+}
+
+@keyframes clay-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(12px, -18px) scale(1.03);
+  }
+}
+
+@keyframes clay-float-delayed {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-16px, 14px) scale(1.05);
+  }
+}
+
+@keyframes clay-float-slow {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-10px, -22px);
+  }
+}
+
+@keyframes clay-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.68;
+  }
+}
+
+@keyframes observatory-flow-pulse {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(520%);
+    opacity: 0;
+  }
+}
+
+.observatory-flow-pulse {
+  animation: observatory-flow-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .observatory-flow-pulse {
+    animation: none !important;
+  }
+
+  .clay-blob-motion,
+  .clay-blob-motion--1,
+  .clay-blob-motion--2,
+  .clay-blob-motion--3,
+  .clay-blob-motion--4 {
+    animation: none !important;
+  }
+
+  .animate-clay-float,
+  .animate-clay-float-delayed,
+  .animate-clay-float-slow,
+  .animate-clay-breathe {
+    animation: none !important;
+  }
+}
+
+.clay-select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236E6D66' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clay-blob-motion {
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  .clay-blob-motion--1 {
+    animation-name: clay-float;
+    animation-duration: 11s;
+  }
+
+  .clay-blob-motion--2 {
+    animation-name: clay-float-delayed;
+    animation-duration: 12s;
+    animation-delay: -2s;
+  }
+
+  .clay-blob-motion--3 {
+    animation-name: clay-float-slow;
+    animation-duration: 16s;
+    animation-delay: -4s;
+  }
+
+  .clay-blob-motion--4 {
+    animation-name: clay-breathe;
+    animation-duration: 7s;
+    animation-delay: -1s;
+  }
+}
