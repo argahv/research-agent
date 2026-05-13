@@ -112,9 +112,14 @@ STUB_LLM=true pytest
 | `frontend/contexts/ResearchRunContext.tsx` | Run state + SSE |
 | `frontend/components/observatory/` | Timeline, trace, topology |
 
-## MCP (optional)
+## MCP (optional — Stitch)
 
-[Stitch](https://stitch.withgoogle.com) can be wired as an MCP server in Cursor (see workspace `.cursor/mcp.json`). Set `STITCH_API_KEY` as documented there.
+[Stitch](https://stitch.withgoogle.com) can be wired in Cursor MCP. **`Do not commit API keys`** — `.cursor/` is gitignored locally.
+
+1. Copy [`docs/stitch-mcp.example.json`](docs/stitch-mcp.example.json) to **`.cursor/mcp.json`** in this repo (or merge into your user-level MCP config).
+2. Replace **`YOUR_GOOGLE_OR_STITCH_API_KEY`** with a key from Google Cloud / Stitch, then reload Cursor.
+
+If a key was ever pushed to GitHub, **revoke it in GCP** and create a new one before reusing MCP.
 
 ## License
 
